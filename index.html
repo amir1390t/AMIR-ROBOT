@@ -23,34 +23,61 @@ body{
  position:absolute;width:260px;height:340px;
  left:50%;top:46%;
  transform:translate(-50%,-50%);
+ transition:left .15s,top .15s;
 }
 svg{width:100%;height:100%;overflow:visible}
 .arm,.leg{transform-box:fill-box}
 .arm{transform-origin:top center}
 .leg{transform-origin:top center}
-.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+
+.eye{
+ transform-box:fill-box;
+ transform-origin:center;
+ animation:blink 4s infinite;
+}
 @keyframes blink{
  0%,44%,48%,100%{transform:scaleY(1)}
  46%,47%{transform:scaleY(.06)}
 }
 #eyes.sleep .eye{animation:none;transform:scaleY(.06)}
+
 @keyframes wave{
  0%,100%{transform:rotate(0)}
- 50%{transform:rotate(-30deg)}
+ 50%{transform:rotate(-35deg)}
+}
+@keyframes surpriseArm{
+ 0%,100%{transform:rotate(0)}
+ 50%{transform:rotate(-65deg)}
+}
+@keyframes walkLeft{
+ 0%,100%{transform:rotate(0)}
+ 50%{transform:rotate(22deg)}
+}
+@keyframes walkRight{
+ 0%,100%{transform:rotate(0)}
+ 50%{transform:rotate(-22deg)}
 }
 @keyframes bounce{
  0%,100%{transform:translateY(0)}
  50%{transform:translateY(-8px)}
 }
-.waving{animation:wave .5s ease-in-out 3}
-.bouncing{animation:bounce .35s ease-in-out 3}
 @keyframes shake{
  0%,100%{rotate:0deg}
  25%{rotate:-7deg}
  75%{rotate:7deg}
 }
-.shake{animation:shake .4s}
+#waveLeft{animation:wave .5s ease-in-out 3}
+#armL.wave{animation:wave .5s ease-in-out 3}
+#armL.surprise{animation:surpriseArm .35s ease-in-out 3}
+#armR.surprise{animation:surpriseArm .35s ease-in-out 3}
+#legL.walk{animation:walkLeft .35s ease-in-out infinite}
+#legR.walk{animation:walkRight .35s ease-in-out infinite}
+#armL.walk{animation:walkRight .35s ease-in-out infinite}
+#armR.walk{animation:walkLeft .35s ease-in-out infinite}
+#robot.bounce svg{animation:bounce .35s ease-in-out 3}
+#robot.shake{animation:shake .4s}
 .sleeping{filter:brightness(.65)}
+
 #buttons{
  position:absolute;bottom:28px;width:100%;
  display:flex;justify-content:center;gap:8px;
@@ -68,6 +95,7 @@ button{
 }
 </style>
 </head>
+
 <body>
 
 <div id="status">سلام! من امیر هستم 🤖</div>
@@ -85,44 +113,54 @@ button{
  </linearGradient>
 </defs>
 
+<!-- پاها -->
 <g id="legs">
  <g class="leg" id="legL">
-  <rect x="76" y="260" width="38" height="55" rx="17" fill="url(#blue)" stroke="#e8bd54" stroke-width="3"/>
+  <rect x="76" y="260" width="38" height="55" rx="17"
+  fill="url(#blue)" stroke="#e8bd54" stroke-width="3"/>
   <ellipse cx="95" cy="312" rx="27" ry="13" fill="url(#gold)"/>
  </g>
  <g class="leg" id="legR">
-  <rect x="146" y="260" width="38" height="55" rx="17" fill="url(#blue)" stroke="#e8bd54" stroke-width="3"/>
+  <rect x="146" y="260" width="38" height="55" rx="17"
+  fill="url(#blue)" stroke="#e8bd54" stroke-width="3"/>
   <ellipse cx="165" cy="312" rx="27" ry="13" fill="url(#gold)"/>
  </g>
 </g>
 
+<!-- بدن -->
 <rect id="chest" x="65" y="158" width="130" height="112" rx="35"
  fill="url(#blue)" stroke="#e8bd54" stroke-width="4"/>
 <circle cx="130" cy="210" r="24" fill="url(#gold)"/>
 <circle cx="130" cy="210" r="15" fill="#26d9ff"/>
 
+<!-- دست ها -->
 <g id="arms">
  <g class="arm" id="armL">
-  <rect x="30" y="165" width="39" height="85" rx="19" fill="url(#blue)" stroke="#e8bd54" stroke-width="3"/>
+  <rect x="30" y="165" width="39" height="85" rx="19"
+  fill="url(#blue)" stroke="#e8bd54" stroke-width="3"/>
   <circle cx="49" cy="248" r="17" fill="url(#gold)"/>
  </g>
  <g class="arm" id="armR">
-  <rect x="191" y="165" width="39" height="85" rx="19" fill="url(#blue)" stroke="#e8bd54" stroke-width="3"/>
+  <rect x="191" y="165" width="39" height="85" rx="19"
+  fill="url(#blue)" stroke="#e8bd54" stroke-width="3"/>
   <circle cx="210" cy="248" r="17" fill="url(#gold)"/>
  </g>
 </g>
 
+<!-- سر -->
 <g id="head">
  <rect x="42" y="30" width="176" height="145" rx="57"
  fill="url(#blue)" stroke="#e8bd54" stroke-width="5"/>
  <rect x="55" y="44" width="150" height="112" rx="43"
  fill="#071b32" stroke="#55c9ff" stroke-width="3"/>
+
  <g id="eyes">
   <ellipse class="eye" cx="98" cy="93" rx="14" ry="22" fill="#36dfff"/>
   <ellipse class="eye" cx="162" cy="93" rx="14" ry="22" fill="#36dfff"/>
   <circle id="pupilL" cx="98" cy="93" r="6" fill="white"/>
   <circle id="pupilR" cx="162" cy="93" r="6" fill="white"/>
  </g>
+
  <path id="mouth" d="M105 126 Q130 145 155 126"
  fill="none" stroke="#ffd76b" stroke-width="5" stroke-linecap="round"/>
  <circle cx="32" cy="105" r="10" fill="url(#gold)"/>
@@ -152,27 +190,59 @@ let lastActivity=Date.now();
 let sleeping=false;
 let lastShake=0;
 let motionOn=false;
-let tiltX=0,tiltY=0;
+let walking=false;
+let walkTimer;
 
 function activity(){
  lastActivity=Date.now();
  if(sleeping) wakeUp();
 }
 
+function clearAnimations(){
+ ['armL','armR','legL','legR'].forEach(id=>{
+  document.getElementById(id).classList.remove(
+   'wave','surprise','walk'
+  );
+ });
+}
+
+function stopWalk(){
+ walking=false;
+ clearInterval(walkTimer);
+ ['armL','armR','legL','legR'].forEach(id=>{
+  document.getElementById(id).classList.remove('walk');
+ });
+}
+
 function setMood(mood){
  activity();
+ stopWalk();
+ clearAnimations();
+
  if(mood==='happy'){
   mouth.setAttribute('d','M100 120 Q130 155 160 120');
   statusText.textContent='من خیلی خوشحالم! 😁';
- }else if(mood==='surprise'){
+  document.getElementById('armL').classList.add('wave');
+  setTimeout(()=>{
+   document.getElementById('armL').classList.remove('wave');
+  },1600);
+ }
+ else if(mood==='surprise'){
   mouth.setAttribute('d','M120 125 Q130 145 140 125');
   statusText.textContent='وای! چه جالب! 😮';
-  robot.classList.add('bouncing');
-  setTimeout(()=>robot.classList.remove('bouncing'),1200);
- }else if(mood==='sad'){
+  document.getElementById('armL').classList.add('surprise');
+  document.getElementById('armR').classList.add('surprise');
+  robot.classList.add('bounce');
+  setTimeout(()=>{
+   clearAnimations();
+   robot.classList.remove('bounce');
+  },1200);
+ }
+ else if(mood==='sad'){
   mouth.setAttribute('d','M105 140 Q130 115 155 140');
   statusText.textContent='امروز کمی ناراحتم 😔';
- }else{
+ }
+ else{
   mouth.setAttribute('d','M105 126 Q130 145 155 126');
   statusText.textContent='سلام! من امیر هستم 🤖';
  }
@@ -189,6 +259,7 @@ function wakeUp(){
 setInterval(()=>{
  if(Date.now()-lastActivity>30000 && !sleeping){
   sleeping=true;
+  stopWalk();
   robot.classList.add('sleeping');
   eyes.classList.add('sleep');
   statusText.textContent='امیر خوابیده... 💤';
@@ -203,6 +274,7 @@ document.addEventListener('pointermove',e=>{
  const y=(e.clientY-r.top)/r.height;
  const dx=Math.max(-5,Math.min(5,(x-.5)*12));
  const dy=Math.max(-5,Math.min(5,(y-.28)*10));
+
  document.getElementById('pupilL').setAttribute('cx',98+dx);
  document.getElementById('pupilL').setAttribute('cy',93+dy);
  document.getElementById('pupilR').setAttribute('cx',162+dx);
@@ -213,29 +285,33 @@ document.addEventListener('pointermove',e=>{
 document.getElementById('head').addEventListener('pointerdown',()=>{
  activity();
  statusText.textContent='هی! سرم رو لمس کردی! 😄';
- document.getElementById('armL').classList.add('waving');
- setTimeout(()=>document.getElementById('armL').classList.remove('waving'),1600);
+ document.getElementById('armL').classList.add('wave');
+ setTimeout(()=>document.getElementById('armL').classList.remove('wave'),1600);
 });
+
 document.getElementById('chest').addEventListener('pointerdown',()=>{
  activity();
  statusText.textContent='قلب انرژی من روشن شد! 💙';
- robot.classList.add('bouncing');
- setTimeout(()=>robot.classList.remove('bouncing'),1200);
+ robot.classList.add('bounce');
+ setTimeout(()=>robot.classList.remove('bounce'),1200);
 });
-['armL','armR','legL','legR'].forEach((id)=>{
+
+['armL','armR','legL','legR'].forEach(id=>{
  document.getElementById(id).addEventListener('pointerdown',()=>{
   activity();
   statusText.textContent='قلقلکم اومد! 🤖';
  });
 });
 
-// کنترل حرکت واقعی گوشی
+// کنترل حرکت گوشی
 async function enableMotion(){
  activity();
+
  if(!window.DeviceOrientationEvent){
   statusText.textContent='حسگر حرکت در دسترس نیست';
   return;
  }
+
  try{
   if(typeof DeviceOrientationEvent.requestPermission==='function'){
    const permission=await DeviceOrientationEvent.requestPermission();
@@ -244,12 +320,14 @@ async function enableMotion(){
     return;
    }
   }
+
   if(!motionOn){
    window.addEventListener('deviceorientation',onTilt);
    window.addEventListener('devicemotion',onMotion);
    motionOn=true;
   }
-  statusText.textContent='کنترل حرکت روشن شد؛ گوشی را کج کن!';
+
+  statusText.textContent='کنترل روشن شد؛ گوشی را کج کن!';
  }catch(e){
   statusText.textContent='حسگر حرکت فعال نشد';
  }
@@ -259,22 +337,30 @@ function onTilt(e){
  if(e.gamma===null || e.beta===null)return;
  activity();
 
- // چپ و راست
- tiltX=Math.max(-90,Math.min(90,e.gamma));
- // جلو و عقب
- tiltY=Math.max(-90,Math.min(90,e.beta-45));
+ const x=Math.max(-90,Math.min(90,e.gamma));
+ const y=Math.max(-90,Math.min(90,e.beta-45));
 
- const left=50+(tiltX/90)*28;
- const top=46+(tiltY/90)*22;
+ robot.style.left=(50+x/90*28)+'%';
+ robot.style.top=(46+y/90*22)+'%';
 
- robot.style.left=left+'%';
- robot.style.top=top+'%';
+ if(Math.abs(x)>12 || Math.abs(y)>12){
+  if(!walking){
+   walking=true;
+   ['armL','armR','legL','legR'].forEach(id=>{
+    document.getElementById(id).classList.add('walk');
+   });
+  }
+ }else{
+  stopWalk();
+ }
 }
 
 function onMotion(e){
  const a=e.accelerationIncludingGravity;
  if(!a)return;
+
  const power=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);
+
  if(power>35 && Date.now()-lastShake>1800){
   lastShake=Date.now();
   activity();
