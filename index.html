@@ -185,7 +185,31 @@ const robot=document.getElementById('robot');
 const eyes=document.getElementById('eyes');
 const mouth=document.getElementById('mouth');
 const statusText=document.getElementById('status');
+let lastSpokenText = '';
 
+const voiceObserver = new MutationObserver(() => {
+ const message = statusText.textContent.trim();
+
+ if(!message || message === lastSpokenText) return;
+
+ lastSpokenText = message;
+
+ if('speechSynthesis' in window){
+  speechSynthesis.cancel();
+
+  const voice = new SpeechSynthesisUtterance(message);
+  voice.lang = 'fa-IR';
+  voice.rate = 0.9;
+
+  speechSynthesis.speak(voice);
+ }
+});
+
+voiceObserver.observe(statusText, {
+ childList:true,
+ characterData:true,
+ subtree:true
+});
 let lastActivity=Date.now();
 let sleeping=false;
 let lastShake=0;
