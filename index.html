@@ -6,218 +6,306 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#081426">
 <title>AMIR ROBOT</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:radial-gradient(circle at center,#15375b,#081426 75%);
- color:white;
- font-family:Tahoma,sans-serif;
- height:100vh;
- overflow:hidden;
- user-select:none;
+ margin:0;overflow:hidden;height:100vh;
+ background:radial-gradient(circle,#17375d,#061020 75%);
+ font-family:Tahoma,sans-serif;color:white;touch-action:pan-y;
 }
 #status{
- position:absolute;
- top:15px;
- left:10px;
- right:10px;
- text-align:center;
- font-size:17px;
- color:#ffd76a;
- text-shadow:0 0 10px #e6a52b;
- min-height:30px;
+ position:absolute;top:18px;width:100%;
+ text-align:center;color:#ffd76b;font-size:15px;
 }
 #robot{
- position:absolute;
- left:50%;
- top:46%;
- transform:translate(-50%,-50%);
- width:230px;
- max-width:65vw;
- transition:left .25s,top .25s;
+ position:absolute;width:260px;height:340px;
+ left:50%;top:46%;transform:translate(-50%,-50%);
+ transition:left .15s,top .15s;
 }
-#robot svg{width:100%;height:auto;overflow:visible}
-#buttons{
- position:absolute;
- bottom:35px;
- left:10px;
- right:10px;
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:8px;
+svg{width:100%;height:100%;overflow:visible}
+.arm,.leg{transform-box:fill-box}
+.arm{transform-origin:top center}
+.leg{transform-origin:top center}
+.eye{
+ transform-box:fill-box;transform-origin:center;
+ animation:blink 4s infinite;
 }
-button{
- border:1px solid #e6b94f;
- border-radius:12px;
- background:linear-gradient(145deg,#17436a,#0a2039);
- color:white;
- padding:11px 5px;
- font-size:14px;
- font-weight:bold;
- box-shadow:0 0 9px #0b5b91;
-}
-button:active{transform:scale(.96);background:#23618c}
-#tiny,#tinyRight{
- position:absolute;
- bottom:5px;
- width:20px;
- height:20px;
- padding:0;
- font-size:10px;
- border-radius:50%;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-#tiny{left:5px}
-#tinyRight{right:5px}
-
-.eye{filter:drop-shadow(0 0 7px #00d9ff)}
-#eyes.sleep .eye{opacity:.15}
-#eyes.sleep{transform:translateY(8px)}
-#mouth{transition:all .2s}
-
 @keyframes blink{
- 0%,45%,48%,100%{transform:scaleY(1)}
- 46%,47%{transform:scaleY(.08)}
+ 0%,44%,48%,100%{transform:scaleY(1)}
+ 46%,47%{transform:scaleY(.06)}
 }
-#eyes{transform-origin:center;animation:blink 4s infinite}
-
+#eyes.sleep .eye{animation:none;transform:scaleY(.06)}
 @keyframes wave{
- 0%,100%{transform:rotate(0deg)}
- 30%,70%{transform:rotate(-35deg)}
-}
-.wave{transform-box:fill-box;transform-origin:top center;animation:wave .45s 3}
-
-@keyframes surprise{
  0%,100%{transform:rotate(0)}
  50%{transform:rotate(-35deg)}
 }
-.surprise{transform-box:fill-box;transform-origin:top center;animation:surprise .4s 2}
-
-@keyframes walk{
+@keyframes surpriseArm{
  0%,100%{transform:rotate(0)}
- 50%{transform:rotate(20deg)}
+ 50%{transform:rotate(-65deg)}
 }
-.walk{transform-box:fill-box;transform-origin:top center;animation:walk .3s infinite}
-
-.bounce{animation:bounce .5s 2}
+@keyframes walkLeft{
+ 0%,100%{transform:rotate(0)}
+ 50%{transform:rotate(22deg)}
+}
+@keyframes walkRight{
+ 0%,100%{transform:rotate(0)}
+ 50%{transform:rotate(-22deg)}
+}
 @keyframes bounce{
- 0%,100%{translate:0 0}
- 50%{translate:0 -22px}
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-8px)}
 }
-.shake{animation:shake .15s 3}
 @keyframes shake{
- 0%,100%{translate:0 0}
- 25%{translate:-9px 0}
- 75%{translate:9px 0}
+ 0%,100%{rotate:0deg}
+ 25%{rotate:-7deg}
+ 75%{rotate:7deg}
 }
-.fly{animation:fly 1.6s ease-in-out}
-@keyframes fly{
- 0%{translate:0 0;rotate:0}
- 35%{translate:0 -170px;rotate:15deg}
- 65%{translate:0 -170px;rotate:-15deg}
- 100%{translate:0 0;rotate:0}
+
+/* انیمیشن پرتاب شدن به هوا */
+@keyframes flyIntoAir{
+ 0%{transform:translateY(0) rotate(0deg)}
+ 25%{transform:translateY(-170px) rotate(12deg)}
+ 45%{transform:translateY(-190px) rotate(-10deg)}
+ 65%{transform:translateY(-120px) rotate(8deg)}
+ 85%{transform:translateY(-45px) rotate(-4deg)}
+ 100%{transform:translateY(0) rotate(0deg)}
 }
-.sleeping{filter:brightness(.55)}
+#robot.fly svg{
+ animation:flyIntoAir 1.6s ease-in-out;
+}
+
+#armL.wave{animation:wave .5s ease-in-out 3}
+#armL.surprise{animation:surpriseArm .35s ease-in-out 3}
+#armR.surprise{animation:surpriseArm .35s ease-in-out 3}
+#legL.walk{animation:walkLeft .35s ease-in-out infinite}
+#legR.walk{animation:walkRight .35s ease-in-out infinite}
+#armL.walk{animation:walkRight .35s ease-in-out infinite}
+#armR.walk{animation:walkLeft .35s ease-in-out infinite}
+#robot.bounce svg{animation:bounce .35s ease-in-out 3}
+#robot.shake{animation:shake .4s}
+.sleeping{filter:brightness(.65)}
+
+#buttons{
+ position:absolute;bottom:28px;width:100%;
+ display:flex;justify-content:center;gap:8px;
+ flex-wrap:wrap;padding:0 10px;
+}
+button{
+ border:1px solid #e8bd54;border-radius:20px;
+ background:#102d50;color:white;padding:10px 12px;font-size:12px;
+}
+#tiny{
+ position:absolute;bottom:5px;left:5px;
+ width:20px;height:20px;padding:0;font-size:10px;border-radius:50%;
+}
+
+/* فقط دکمه کوچک جدید */
+#tinyRight{
+ position:absolute;bottom:5px;right:5px;
+ width:20px;height:20px;padding:0;font-size:10px;border-radius:50%;
+}
 </style>
 </head>
-
 <body>
 
 <div id="status">سلام! من امیر هستم 🤖</div>
 
 <div id="robot">
-<svg viewBox="0 0 260 390" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 260 340">
 <defs>
- <linearGradient id="silver" x1="0" x2="1" y1="0" y2="1">
-  <stop stop-color="#f2f8ff"/>
-  <stop offset=".45" stop-color="#7895ad"/>
-  <stop offset="1" stop-color="#263d57"/>
- </linearGradient>
- <linearGradient id="blue" x1="0" x2="1" y1="0" y2="1">
-  <stop stop-color="#38dfff"/>
-  <stop offset="1" stop-color="#07518b"/>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#65caff"/>
+  <stop offset="1" stop-color="#0750a0"/>
  </linearGradient>
  <linearGradient id="gold">
   <stop stop-color="#fff0a0"/>
-  <stop offset="1" stop-color="#b77a18"/>
+  <stop offset="1" stop-color="#c58b22"/>
+ </linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#ffffff"/>
+  <stop offset=".45" stop-color="#aebdce"/>
+  <stop offset="1" stop-color="#52677f"/>
+ </linearGradient>
+ <linearGradient id="darkMetal" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#526b85"/>
+  <stop offset=".5" stop-color="#172b42"/>
+  <stop offset="1" stop-color="#071426"/>
  </linearGradient>
  <radialGradient id="glow">
-  <stop stop-color="#a8faff"/>
-  <stop offset=".5" stop-color="#00bfff"/>
-  <stop offset="1" stop-color="#07518b"/>
+  <stop stop-color="#ffffff"/>
+  <stop offset=".35" stop-color="#56edff"/>
+  <stop offset="1" stop-color="#0876dc"/>
  </radialGradient>
 </defs>
 
 <!-- پاها -->
 <g id="legs">
- <g id="legL">
-  <path d="M92 270 L88 325 L78 350 L119 350 L123 325 L119 270Z" fill="url(#silver)" stroke="#d7eaff" stroke-width="3"/>
-  <path d="M87 335 L115 335 L120 350 L75 350Z" fill="url(#blue)" stroke="#e4b64b" stroke-width="2"/>
-  <path d="M94 278 L116 278 L113 310 L91 310Z" fill="url(#blue)"/>
+ <g class="leg" id="legL">
+  <rect x="76" y="255" width="38" height="55" rx="13"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+  <path d="M80 267 L110 267 L106 288 L82 288Z"
+   fill="url(#blue)" stroke="#203c5a" stroke-width="2"/>
+  <circle cx="95" cy="292" r="10"
+   fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="3"/>
+  <circle cx="95" cy="292" r="4" fill="#35dfff"/>
+  <path d="M78 305 Q95 296 112 305 L119 320 Q117 330 105 330 L79 330 Q68 325 73 315Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+  <path d="M78 319 L112 319 L109 326 L79 326Z" fill="#087bd0"/>
  </g>
- <g id="legR">
-  <path d="M141 270 L137 325 L141 350 L182 350 L172 325 L168 270Z" fill="url(#silver)" stroke="#d7eaff" stroke-width="3"/>
-  <path d="M143 335 L172 335 L185 350 L139 350Z" fill="url(#blue)" stroke="#e4b64b" stroke-width="2"/>
-  <path d="M144 278 L166 278 L169 310 L147 310Z" fill="url(#blue)"/>
+
+ <g class="leg" id="legR">
+  <rect x="146" y="255" width="38" height="55" rx="13"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+  <path d="M150 267 L180 267 L176 288 L152 288Z"
+   fill="url(#blue)" stroke="#203c5a" stroke-width="2"/>
+  <circle cx="165" cy="292" r="10"
+   fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="3"/>
+  <circle cx="165" cy="292" r="4" fill="#35dfff"/>
+  <path d="M148 305 Q165 296 182 305 L189 320 Q187 330 175 330 L149 330 Q138 325 143 315Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+  <path d="M148 319 L182 319 L179 326 L149 326Z" fill="#087bd0"/>
  </g>
 </g>
 
-<!-- بدن -->
-<path d="M87 155 Q130 137 173 155 L181 260 Q130 286 79 260Z"
- fill="url(#silver)" stroke="#d7eaff" stroke-width="4"/>
-<path d="M96 165 L164 165 L169 240 Q130 260 91 240Z"
- fill="url(#blue)" stroke="#e4b64b" stroke-width="3"/>
-<path d="M112 175 L148 175 L153 218 L107 218Z" fill="#102c48" stroke="#e8c15d" stroke-width="2"/>
-<circle id="chest" cx="130" cy="199" r="15" fill="url(#glow)" stroke="#ffe18b" stroke-width="3"/>
-<circle cx="130" cy="199" r="6" fill="#fff"/>
+<!-- بدن اصلی -->
+<rect id="chest" x="65" y="157" width="130" height="112" rx="27"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="4"/>
 
-<!-- دست چپ -->
-<g id="armL">
- <path d="M87 165 L58 185 L39 225 L54 235 L78 205 L101 190Z"
- fill="url(#silver)" stroke="#d7eaff" stroke-width="3"/>
- <path d="M40 222 L27 244 L42 255 L57 235Z" fill="url(#blue)" stroke="#e6bd58" stroke-width="2"/>
- <path d="M28 245 L17 252 L24 264 L36 255Z" fill="url(#silver)" stroke="#e6bd58" stroke-width="2"/>
-</g>
+<path d="M75 174 Q130 158 185 174 L180 245 Q130 260 80 245Z"
+ fill="url(#blue)" stroke="#294d70" stroke-width="3"/>
 
-<!-- دست راست -->
-<g id="armR">
- <path d="M173 165 L202 185 L221 225 L206 235 L182 205 L159 190Z"
- fill="url(#silver)" stroke="#d7eaff" stroke-width="3"/>
- <path d="M220 222 L233 244 L218 255 L203 235Z" fill="url(#blue)" stroke="#e6bd58" stroke-width="2"/>
- <path d="M232 245 L243 252 L236 264 L224 255Z" fill="url(#silver)" stroke="#e6bd58" stroke-width="2"/>
+<path d="M85 180 L110 174 L105 245 L85 240Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+<path d="M175 180 L150 174 L155 245 L175 240Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+
+<!-- قلب انرژی -->
+<circle cx="130" cy="210" r="27"
+ fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="4"/>
+<circle cx="130" cy="210" r="20" fill="url(#glow)"/>
+<circle cx="130" cy="210" r="8" fill="white"/>
+
+<!-- شانه و بازوها -->
+<g id="arms">
+
+ <g class="arm" id="armL">
+  <circle cx="49" cy="174" r="24"
+   fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="4"/>
+  <circle cx="49" cy="174" r="12" fill="url(#glow)"/>
+
+  <path d="M30 180 Q17 188 23 213 L32 238 Q43 250 60 239 L68 213 Q72 190 58 180Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+  <path d="M30 194 L59 190 L63 215 L37 228Z"
+   fill="url(#blue)" stroke="#243f5c" stroke-width="2"/>
+
+  <circle cx="49" cy="244" r="12"
+   fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="3"/>
+  <circle cx="49" cy="244" r="5" fill="#36dfff"/>
+
+  <path d="M34 250 L64 250 L68 270 L59 283 L39 283 L30 270Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+
+  <path d="M36 277 Q49 270 62 279 L65 291 Q59 301 42 296 L34 289Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M37 282 L27 276 L23 265 Q23 260 28 261 L37 272Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M40 278 L38 263 Q39 257 44 260 L47 277Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M49 277 L49 261 Q52 256 56 261 L56 279Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M57 280 L61 267 Q65 263 68 268 L64 285Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <circle cx="49" cy="286" r="5" fill="url(#glow)"/>
+ </g>
+
+ <g class="arm" id="armR">
+  <circle cx="210" cy="174" r="24"
+   fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="4"/>
+  <circle cx="210" cy="174" r="12" fill="url(#glow)"/>
+
+  <path d="M202 180 Q188 190 192 213 L200 238 Q211 250 228 239 L236 213 Q240 190 225 180Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+  <path d="M201 194 L230 190 L233 215 L207 228Z"
+   fill="url(#blue)" stroke="#243f5c" stroke-width="2"/>
+
+  <circle cx="210" cy="244" r="12"
+   fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="3"/>
+  <circle cx="210" cy="244" r="5" fill="#36dfff"/>
+
+  <path d="M195 250 L225 250 L229 270 L220 283 L200 283 L191 270Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+
+  <path d="M198 277 Q211 270 224 279 L227 291 Q221 301 204 296 L196 289Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M198 282 L188 276 L184 265 Q184 260 189 261 L198 272Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M201 278 L199 263 Q200 257 205 260 L208 277Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M210 277 L210 261 Q213 256 217 261 L217 279Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M218 280 L222 267 Q226 263 229 268 L225 285Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <circle cx="211" cy="286" r="5" fill="url(#glow)"/>
+ </g>
 </g>
 
 <!-- گردن -->
-<rect x="112" y="130" width="36" height="27" rx="8" fill="url(#gold)" stroke="#fff0a0" stroke-width="2"/>
+<path d="M105 139 L155 139 L160 169 L100 169Z"
+ fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="3"/>
+<path d="M112 145 L148 145 L145 161 L115 161Z"
+ fill="#087bd0"/>
+<circle cx="130" cy="153" r="5" fill="#4beaff"/>
 
-<!-- سر -->
-<path d="M75 48 Q75 20 105 18 L155 18 Q185 20 185 48 L180 122 Q130 145 80 122Z"
- fill="url(#silver)" stroke="#e1edff" stroke-width="4"/>
-<path d="M84 48 Q130 32 176 48 L170 111 Q130 129 90 111Z"
- fill="#102c48" stroke="#e6bd58" stroke-width="3"/>
+<!-- سر فلزی -->
+<g id="head">
+ <path d="M47 75 Q43 28 83 19 Q130 5 177 19 Q217 30 213 77
+ L207 124 Q201 151 174 158 L86 158 Q58 149 52 124Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="5"/>
 
-<!-- گوش ها -->
-<path d="M75 65 L58 73 L58 105 L80 109Z" fill="url(#blue)" stroke="#e6bd58" stroke-width="3"/>
-<path d="M185 65 L202 73 L202 105 L180 109Z" fill="url(#blue)" stroke="#e6bd58" stroke-width="3"/>
+ <path d="M65 47 Q130 16 195 47 L188 70 Q130 58 72 70Z"
+ fill="url(#blue)" stroke="#355a7e" stroke-width="2"/>
 
-<!-- چشم ها -->
-<g id="eyes">
- <ellipse class="eye" cx="105" cy="82" rx="16" ry="19" fill="#00d9ff"/>
- <ellipse class="eye" cx="155" cy="82" rx="16" ry="19" fill="#00d9ff"/>
- <circle id="pupilL" cx="105" cy="82" r="7" fill="#fff"/>
- <circle id="pupilR" cx="155" cy="82" r="7" fill="#fff"/>
+ <path d="M62 65 Q130 47 198 65 L190 126 Q180 149 155 151 L105 151 Q80 149 70 126Z"
+ fill="url(#darkMetal)" stroke="#8ba8c4" stroke-width="3"/>
+
+ <path d="M73 76 Q96 64 117 78 L113 108 Q95 121 76 107Z"
+ fill="#020d1b" stroke="#e8bd54" stroke-width="2"/>
+ <path d="M143 78 Q164 64 187 76 L184 107 Q165 121 147 108Z"
+ fill="#020d1b" stroke="#e8bd54" stroke-width="2"/>
+
+ <path d="M77 72 L113 67 L117 73 L80 82Z" fill="url(#silver)"/>
+ <path d="M143 73 L147 67 L183 72 L180 82Z" fill="url(#silver)"/>
+
+ <g id="eyes">
+  <ellipse class="eye" cx="98" cy="93" rx="14" ry="19" fill="#36dfff"/>
+  <ellipse class="eye" cx="162" cy="93" rx="14" ry="19" fill="#36dfff"/>
+  <circle id="pupilL" cx="98" cy="93" r="6" fill="white"/>
+  <circle id="pupilR" cx="162" cy="93" r="6" fill="white"/>
+ </g>
+
+ <path d="M125 105 L119 120 L130 126 L141 120 L135 105Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+ <circle cx="130" cy="119" r="3" fill="#36dfff"/>
+
+ <path id="mouth" d="M105 132 Q130 145 155 132"
+ fill="none" stroke="#ffd76b" stroke-width="4" stroke-linecap="round"/>
+
+ <path d="M82 130 Q130 155 178 130 L166 151 Q130 165 94 151Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+
+ <path d="M42 70 Q25 75 29 104 L39 119 L52 112 L51 76Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+ <circle cx="40" cy="96" r="9" fill="url(#glow)"/>
+
+ <path d="M218 70 Q235 75 231 104 L221 119 L208 112 L209 76Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+ <circle cx="220" cy="96" r="9" fill="url(#glow)"/>
+
+ <path d="M117 25 Q130 13 143 25 L139 41 L121 41Z"
+ fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="2"/>
+ <circle cx="130" cy="31" r="6" fill="url(#glow)"/>
 </g>
 
-<!-- دهان -->
-<path id="mouth" d="M105 126 Q130 145 155 126" fill="none" stroke="#ffd76a" stroke-width="4" stroke-linecap="round"/>
-
-<!-- آنتن -->
-<path d="M130 18 L130 3" stroke="url(#gold)" stroke-width="5"/>
-<circle cx="130" cy="3" r="7" fill="#00d9ff" stroke="#ffe18b" stroke-width="2"/>
 </svg>
 </div>
 
@@ -231,7 +319,6 @@ button:active{transform:scale(.96);background:#23618c}
  <button onclick="wakeUp()">بیدار شو</button>
  <button onclick="enableMotion()">شروع حرکت</button>
 </div>
-
 <button id="tiny" onclick="greet()">♪</button>
 <button id="tinyRight" onclick="sayRouja()">ر</button>
 
@@ -265,7 +352,7 @@ if('speechSynthesis' in window){
  speechSynthesis.onvoiceschanged=loadVoices;
 }
 
-/* صدای امیر */
+/* متن فارسی روی صفحه و تلفظ تقریبی برای صدای انگلیسی */
 function speakMessage(message){
  if(!('speechSynthesis' in window))return;
 
@@ -341,7 +428,7 @@ function setMood(mood){
  }
 }
 
-/* خداحافظی */
+/* دکمه خداحافظی */
 function sayGoodbye(){
  activity();
  stopWalk();
@@ -356,7 +443,7 @@ function sayGoodbye(){
  },1600);
 }
 
-/* پرت شدن به هوا */
+/* دکمه پرت شدن به هوا */
 function throwIntoAir(){
  activity();
  stopWalk();
@@ -373,7 +460,6 @@ function throwIntoAir(){
  },1650);
 }
 
-/* بیدار شدن */
 function wakeUp(){
  sleeping=false;
  robot.classList.remove('sleeping');
@@ -381,7 +467,6 @@ function wakeUp(){
  setMood('happy');
 }
 
-/* خوابیدن بعد از بی‌کاری */
 setInterval(()=>{
  if(Date.now()-lastActivity>30000 && !sleeping){
   sleeping=true;
@@ -392,7 +477,6 @@ setInterval(()=>{
  }
 },1000);
 
-/* دنبال کردن انگشت با چشم */
 document.addEventListener('pointermove',e=>{
  activity();
  const r=robot.getBoundingClientRect();
@@ -400,13 +484,12 @@ document.addEventListener('pointermove',e=>{
  const y=(e.clientY-r.top)/r.height;
  const dx=Math.max(-5,Math.min(5,(x-.5)*12));
  const dy=Math.max(-5,Math.min(5,(y-.28)*10));
- document.getElementById('pupilL').setAttribute('cx',105+dx);
- document.getElementById('pupilL').setAttribute('cy',82+dy);
- document.getElementById('pupilR').setAttribute('cx',155+dx);
- document.getElementById('pupilR').setAttribute('cy',82+dy);
+ document.getElementById('pupilL').setAttribute('cx',98+dx);
+ document.getElementById('pupilL').setAttribute('cy',93+dy);
+ document.getElementById('pupilR').setAttribute('cx',162+dx);
+ document.getElementById('pupilR').setAttribute('cy',93+dy);
 });
 
-/* لمس سر */
 document.getElementById('head').addEventListener('pointerdown',()=>{
  activity();
  setStatus('هی! سرم رو لمس کردی!','Hey! You touched my head!');
@@ -414,7 +497,6 @@ document.getElementById('head').addEventListener('pointerdown',()=>{
  setTimeout(()=>document.getElementById('armL').classList.remove('wave'),1600);
 });
 
-/* لمس قلب انرژی */
 document.getElementById('chest').addEventListener('pointerdown',()=>{
  activity();
  setStatus('قلب انرژی من روشن شد!','My energy heart is on!');
@@ -422,7 +504,6 @@ document.getElementById('chest').addEventListener('pointerdown',()=>{
  setTimeout(()=>robot.classList.remove('bounce'),1200);
 });
 
-/* لمس دست و پا */
 ['armL','armR','legL','legR'].forEach(id=>{
  document.getElementById(id).addEventListener('pointerdown',()=>{
   activity();
@@ -430,7 +511,6 @@ document.getElementById('chest').addEventListener('pointerdown',()=>{
  });
 });
 
-/* کنترل با کج کردن گوشی */
 async function enableMotion(){
  activity();
  if(!window.DeviceOrientationEvent){
@@ -473,7 +553,6 @@ function onTilt(e){
  }else stopWalk();
 }
 
-/* تکان دادن گوشی */
 function onMotion(e){
  const a=e.accelerationIncludingGravity;
  if(!a)return;
@@ -487,7 +566,6 @@ function onMotion(e){
  }
 }
 
-/* سلام کردن */
 function greet(){
  activity();
  setStatus(
@@ -496,12 +574,11 @@ function greet(){
  );
 }
 
-/* دکمه کوچک روجا */
+/* دکمه جدید روجا */
 function sayRouja(){
  activity();
  setStatus('روجا','Rouja!');
 }
 </script>
-
 </body>
 </html>
