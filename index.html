@@ -3,9 +3,9 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#071426">
-<title>امیر | ربات همراه</title>
+<title>AMIR ROBOT</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -13,10 +13,9 @@
 body {
   margin: 0;
   overflow: hidden;
-  background: radial-gradient(circle at center, #15365b, #061326 75%);
-  font-family: Tahoma, sans-serif;
+  background: radial-gradient(circle, #15365b, #061326 75%);
+  font-family: Tahoma;
   color: white;
-  touch-action: none;
 }
 
 header {
@@ -29,20 +28,73 @@ header {
 
 #stage {
   position: relative;
-  height: calc(100dvh - 75px);
   width: 100%;
+  height: calc(100dvh - 75px);
 }
 
 #amir {
   position: absolute;
-  width: 190px;
-  height: 240px;
-  object-fit: contain;
+  width: 210px;
+  height: 270px;
   left: 50%;
   top: 45%;
   transform: translate(-50%, -50%);
-  transition: left .08s linear, top .08s linear;
+  overflow: visible;
   filter: drop-shadow(0 0 15px #3caeff);
+}
+
+.arm-left {
+  transform-box: view-box;
+  transform-origin: 42px 115px;
+  animation: waveLeft 2.8s ease-in-out infinite;
+}
+
+.arm-right {
+  transform-box: view-box;
+  transform-origin: 158px 115px;
+  animation: waveRight 3.2s ease-in-out infinite;
+}
+
+.leg-left {
+  transform-box: view-box;
+  transform-origin: 82px 205px;
+  animation: legMove 1.5s ease-in-out infinite;
+}
+
+.leg-right {
+  transform-box: view-box;
+  transform-origin: 118px 205px;
+  animation: legMove 1.5s ease-in-out infinite reverse;
+}
+
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4s infinite;
+}
+
+.eye-right {
+  animation-delay: .08s;
+}
+
+@keyframes blink {
+  0%, 42%, 46%, 100% { transform: scaleY(1); }
+  44% { transform: scaleY(.08); }
+}
+
+@keyframes waveLeft {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-15deg); }
+}
+
+@keyframes waveRight {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(15deg); }
+}
+
+@keyframes legMove {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(9deg); }
 }
 
 #message {
@@ -68,7 +120,6 @@ header {
   font-size: 15px;
 }
 
-/* دکمه خیلی کوچک صدا */
 #voice {
   position: fixed;
   bottom: 7px;
@@ -81,9 +132,6 @@ header {
   background: #123b68;
   color: white;
   font-size: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   z-index: 10;
 }
 </style>
@@ -94,22 +142,12 @@ header {
 <header>AMIR ROBOT</header>
 
 <div id="stage">
-  <div id="message">گوشی را کج کن تا امیر حرکت کند!</div>
-  <img id="amir" alt="ربات امیر">
 
-  <button id="start" onclick="enableMotion()">
-    شروع کنترل حرکتی
-  </button>
-</div>
+<div id="message">من امیر هستم! 🤖</div>
 
-<button id="voice" onclick="speak()" aria-label="صدای امیر">♪</button>
+<svg id="amir" viewBox="0 0 200 250"
+xmlns="http://www.w3.org/2000/svg">
 
-<script>
-const amir = document.getElementById("amir");
-
-const imageData = "data:image/svg+xml;charset=UTF-8," +
-encodeURIComponent(`
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250">
 <defs>
 <linearGradient id="blue" x2="1" y2="1">
 <stop stop-color="#55d5ff"/>
@@ -120,29 +158,83 @@ encodeURIComponent(`
 <stop offset="1" stop-color="#c58a27"/>
 </linearGradient>
 </defs>
-<path d="M25 92 L8 75 L8 130 L27 139 M175 92 L192 75 L192 130 L173 139"
-fill="url(#gold)" stroke="#d8a53d" stroke-width="5"/>
-<rect x="55" y="130" width="90" height="85" rx="28"
+
+<!-- پاها -->
+<g class="leg-left">
+<rect x="68" y="195" width="27" height="43" rx="12"
+fill="url(#gold)" stroke="#f3cc68" stroke-width="3"/>
+<ellipse cx="81" cy="237" rx="19" ry="9" fill="#0750a2"/>
+</g>
+
+<g class="leg-right">
+<rect x="105" y="195" width="27" height="43" rx="12"
+fill="url(#gold)" stroke="#f3cc68" stroke-width="3"/>
+<ellipse cx="119" cy="237" rx="19" ry="9" fill="#0750a2"/>
+</g>
+
+<!-- دست چپ -->
+<g class="arm-left">
+<path d="M56 133 L25 158" stroke="url(#gold)"
+stroke-width="17" stroke-linecap="round"/>
+<circle cx="21" cy="163" r="13" fill="#55d5ff"
+stroke="#e8c35c" stroke-width="4"/>
+</g>
+
+<!-- دست راست -->
+<g class="arm-right">
+<path d="M144 133 L175 158" stroke="url(#gold)"
+stroke-width="17" stroke-linecap="round"/>
+<circle cx="179" cy="163" r="13" fill="#55d5ff"
+stroke="#e8c35c" stroke-width="4"/>
+</g>
+
+<!-- بدن -->
+<rect x="53" y="122" width="94" height="88" rx="28"
 fill="url(#blue)" stroke="#e5b94c" stroke-width="5"/>
-<rect x="83" y="151" width="34" height="34" rx="17" fill="url(#gold)"/>
-<circle cx="100" cy="168" r="10" fill="#50dfff"/>
-<rect x="68" y="207" width="25" height="32" rx="10" fill="url(#gold)"/>
-<rect x="107" y="207" width="25" height="32" rx="10" fill="url(#gold)"/>
+
+<circle cx="100" cy="165" r="20" fill="url(#gold)"/>
+<circle cx="100" cy="165" r="11" fill="#50dfff"/>
+
+<!-- سر -->
 <rect x="35" y="20" width="130" height="125" rx="52"
 fill="url(#blue)" stroke="url(#gold)" stroke-width="6"/>
+
+<!-- صورت -->
 <rect x="47" y="43" width="106" height="75" rx="32"
 fill="#071b38" stroke="#e8c35c" stroke-width="3"/>
-<ellipse cx="76" cy="77" rx="14" ry="19" fill="#47dcff"/>
-<ellipse cx="124" cy="77" rx="14" ry="19" fill="#47dcff"/>
+
+<!-- چشم‌ها -->
+<g class="eye">
+<ellipse cx="76" cy="78" rx="14" ry="19" fill="#47dcff"/>
 <circle cx="80" cy="70" r="5" fill="white"/>
+</g>
+
+<g class="eye eye-right">
+<ellipse cx="124" cy="78" rx="14" ry="19" fill="#47dcff"/>
 <circle cx="128" cy="70" r="5" fill="white"/>
-<path d="M84 101 Q100 114 116 101" fill="none"
-stroke="#f4cc68" stroke-width="4" stroke-linecap="round"/>
+</g>
+
+<!-- لبخند -->
+<path d="M84 101 Q100 114 116 101"
+fill="none" stroke="#f4cc68"
+stroke-width="4" stroke-linecap="round"/>
+
+<!-- آنتن -->
 <path d="M100 20 V6" stroke="#e8c35c" stroke-width="5"/>
 <circle cx="100" cy="5" r="7" fill="#55dfff"/>
-</svg>`);
 
-amir.src = imageData;
+</svg>
+
+<button id="start" onclick="enableMotion()">
+شروع کنترل حرکتی
+</button>
+
+</div>
+
+<button id="voice" onclick="speak()">♪</button>
+
+<script>
+const amir = document.getElementById("amir");
 
 let x = 50;
 let y = 45;
@@ -154,13 +246,13 @@ function render() {
   amir.style.top = y + "%";
 }
 
-function moveSmoothly() {
-  x += (targetX - x) * 0.12;
-  y += (targetY - y) * 0.12;
+function animate() {
+  x += (targetX - x) * .12;
+  y += (targetY - y) * .12;
   render();
-  requestAnimationFrame(moveSmoothly);
+  requestAnimationFrame(animate);
 }
-moveSmoothly();
+animate();
 
 async function enableMotion() {
   try {
@@ -182,8 +274,8 @@ async function enableMotion() {
     window.addEventListener("deviceorientation", event => {
       if (event.gamma === null || event.beta === null) return;
 
-      targetX = 50 + Math.max(-35, Math.min(35, event.gamma)) * 0.9;
-      targetY = 45 + Math.max(-30, Math.min(30, event.beta - 45)) * 0.8;
+      targetX = 50 + Math.max(-35, Math.min(35, event.gamma)) * .9;
+      targetY = 45 + Math.max(-30, Math.min(30, event.beta - 45)) * .8;
 
       targetX = Math.max(12, Math.min(88, targetX));
       targetY = Math.max(15, Math.min(80, targetY));
@@ -195,17 +287,17 @@ async function enableMotion() {
     document.getElementById("start").style.display = "none";
 
   } catch (error) {
-    alert("دسترسی به حسگر حرکتی ممکن نشد.");
+    alert("دسترسی به حسگر ممکن نشد.");
   }
 }
 
 function speak() {
   if (!("speechSynthesis" in window)) {
-    alert("پخش صدا در این مرورگر پشتیبانی نمی‌شود.");
+    alert("پخش صدا پشتیبانی نمی‌شود.");
     return;
   }
 
-  window.speechSynthesis.cancel();
+  speechSynthesis.cancel();
 
   const voice = new SpeechSynthesisUtterance(
     "سلام من امیر هستم، دوست امیرعلی"
@@ -213,10 +305,10 @@ function speak() {
 
   voice.lang = "fa-IR";
   voice.pitch = 1.9;
-  voice.rate = 0.85;
+  voice.rate = .85;
   voice.volume = 1;
 
-  window.speechSynthesis.speak(voice);
+  speechSynthesis.speak(voice);
 }
 </script>
 
