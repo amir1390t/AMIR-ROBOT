@@ -60,6 +60,20 @@ svg{width:100%;height:100%;overflow:visible}
  25%{rotate:-7deg}
  75%{rotate:7deg}
 }
+
+/* انیمیشن پرتاب شدن به هوا */
+@keyframes flyIntoAir{
+ 0%{transform:translateY(0) rotate(0deg)}
+ 25%{transform:translateY(-170px) rotate(12deg)}
+ 45%{transform:translateY(-190px) rotate(-10deg)}
+ 65%{transform:translateY(-120px) rotate(8deg)}
+ 85%{transform:translateY(-45px) rotate(-4deg)}
+ 100%{transform:translateY(0) rotate(0deg)}
+}
+#robot.fly svg{
+ animation:flyIntoAir 1.6s ease-in-out;
+}
+
 #armL.wave{animation:wave .5s ease-in-out 3}
 #armL.surprise{animation:surpriseArm .35s ease-in-out 3}
 #armR.surprise{animation:surpriseArm .35s ease-in-out 3}
@@ -70,6 +84,7 @@ svg{width:100%;height:100%;overflow:visible}
 #robot.bounce svg{animation:bounce .35s ease-in-out 3}
 #robot.shake{animation:shake .4s}
 .sleeping{filter:brightness(.65)}
+
 #buttons{
  position:absolute;bottom:28px;width:100%;
  display:flex;justify-content:center;gap:8px;
@@ -177,16 +192,13 @@ button{
   <path d="M30 194 L59 190 L63 215 L37 228Z"
    fill="url(#blue)" stroke="#243f5c" stroke-width="2"/>
 
-  <!-- آرنج -->
   <circle cx="49" cy="244" r="12"
    fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="3"/>
   <circle cx="49" cy="244" r="5" fill="#36dfff"/>
 
-  <!-- ساعد -->
   <path d="M34 250 L64 250 L68 270 L59 283 L39 283 L30 270Z"
    fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
 
-  <!-- کف دست و انگشت‌ها -->
   <path d="M36 277 Q49 270 62 279 L65 291 Q59 301 42 296 L34 289Z"
    fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
   <path d="M37 282 L27 276 L23 265 Q23 260 28 261 L37 272Z"
@@ -240,30 +252,24 @@ button{
 
 <!-- سر فلزی -->
 <g id="head">
- <!-- کلاه و زره بیرونی -->
  <path d="M47 75 Q43 28 83 19 Q130 5 177 19 Q217 30 213 77
  L207 124 Q201 151 174 158 L86 158 Q58 149 52 124Z"
  fill="url(#silver)" stroke="#e8bd54" stroke-width="5"/>
 
- <!-- قسمت پیشانی -->
  <path d="M65 47 Q130 16 195 47 L188 70 Q130 58 72 70Z"
  fill="url(#blue)" stroke="#355a7e" stroke-width="2"/>
 
- <!-- محافظ صورت -->
  <path d="M62 65 Q130 47 198 65 L190 126 Q180 149 155 151 L105 151 Q80 149 70 126Z"
  fill="url(#darkMetal)" stroke="#8ba8c4" stroke-width="3"/>
 
- <!-- قاب چشم -->
  <path d="M73 76 Q96 64 117 78 L113 108 Q95 121 76 107Z"
  fill="#020d1b" stroke="#e8bd54" stroke-width="2"/>
  <path d="M143 78 Q164 64 187 76 L184 107 Q165 121 147 108Z"
  fill="#020d1b" stroke="#e8bd54" stroke-width="2"/>
 
- <!-- ابروهای فلزی -->
  <path d="M77 72 L113 67 L117 73 L80 82Z" fill="url(#silver)"/>
  <path d="M143 73 L147 67 L183 72 L180 82Z" fill="url(#silver)"/>
 
- <!-- چشم‌ها -->
  <g id="eyes">
   <ellipse class="eye" cx="98" cy="93" rx="14" ry="19" fill="#36dfff"/>
   <ellipse class="eye" cx="162" cy="93" rx="14" ry="19" fill="#36dfff"/>
@@ -271,20 +277,16 @@ button{
   <circle id="pupilR" cx="162" cy="93" r="6" fill="white"/>
  </g>
 
- <!-- بینی مکانیکی -->
  <path d="M125 105 L119 120 L130 126 L141 120 L135 105Z"
  fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
  <circle cx="130" cy="119" r="3" fill="#36dfff"/>
 
- <!-- دهان -->
  <path id="mouth" d="M105 132 Q130 145 155 132"
  fill="none" stroke="#ffd76b" stroke-width="4" stroke-linecap="round"/>
 
- <!-- فک فلزی -->
  <path d="M82 130 Q130 155 178 130 L166 151 Q130 165 94 151Z"
  fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
 
- <!-- گوش‌های مکانیکی -->
  <path d="M42 70 Q25 75 29 104 L39 119 L52 112 L51 76Z"
  fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
  <circle cx="40" cy="96" r="9" fill="url(#glow)"/>
@@ -293,7 +295,6 @@ button{
  fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
  <circle cx="220" cy="96" r="9" fill="url(#glow)"/>
 
- <!-- چراغ پیشانی -->
  <path d="M117 25 Q130 13 143 25 L139 41 L121 41Z"
  fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="2"/>
  <circle cx="130" cy="31" r="6" fill="url(#glow)"/>
@@ -307,6 +308,8 @@ button{
  <button onclick="setMood('surprise')">😮 متعجب</button>
  <button onclick="setMood('sad')">😔 ناراحت</button>
  <button onclick="setMood('normal')">🤖 عادی</button>
+ <button onclick="sayGoodbye()">👋 خداحافظی</button>
+ <button onclick="throwIntoAir()">🚀 پرت شدن</button>
  <button onclick="wakeUp()">بیدار شو</button>
  <button onclick="enableMotion()">شروع حرکت</button>
 </div>
@@ -416,6 +419,38 @@ function setMood(mood){
   mouth.setAttribute('d','M105 126 Q130 145 155 126');
   setStatus('سلام! من امیر هستم','Hello! I am Amir.');
  }
+}
+
+/* دکمه خداحافظی */
+function sayGoodbye(){
+ activity();
+ stopWalk();
+ clearAnimations();
+
+ mouth.setAttribute('d','M100 120 Q130 155 160 120');
+ setStatus('خداحافظ! به‌زودی می‌بینمت!','Goodbye! See you soon!');
+
+ document.getElementById('armL').classList.add('wave');
+ setTimeout(()=>{
+  document.getElementById('armL').classList.remove('wave');
+ },1600);
+}
+
+/* دکمه پرت شدن به هوا */
+function throwIntoAir(){
+ activity();
+ stopWalk();
+ clearAnimations();
+
+ robot.classList.remove('fly');
+ void robot.offsetWidth;
+ robot.classList.add('fly');
+
+ setStatus('وااای! پرتاب شدم!','Woooow! I am flying!');
+
+ setTimeout(()=>{
+  robot.classList.remove('fly');
+ },1650);
 }
 
 function wakeUp(){
