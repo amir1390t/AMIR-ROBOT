@@ -156,34 +156,55 @@ const eyes=document.getElementById('eyes');
 const mouth=document.getElementById('mouth');
 const statusText=document.getElementById('status');
 
-let lastSpokenText='';
 let lastActivity=Date.now();
 let sleeping=false;
 let lastShake=0;
 let motionOn=false;
 let walking=false;
+let selectedVoice=null;
 
-function speakMessage(message,force=false){
+/* پیدا کردن صدای انگلیسی گوشی */
+function loadVoices(){
  if(!('speechSynthesis' in window))return;
- if(!message)return;
- if(!force && message===lastSpokenText)return;
+ const voices=speechSynthesis.getVoices();
 
- lastSpokenText=message;
- speechSynthesis.cancel();
-
- const voice=new SpeechSynthesisUtterance(message);
- voice.lang='fa-IR';
- voice.rate=0.85;
- voice.pitch=1;
- speechSynthesis.speak(voice);
+ selectedVoice=
+ voices.find(v=>v.lang.toLowerCase().startsWith('en-us')) ||
+ voices.find(v=>v.lang.toLowerCase().startsWith('en')) ||
+ voices.find(v=>v.default) ||
+ voices[0] || null;
 }
 
-const voiceObserver=new MutationObserver(()=>{
- speakMessage(statusText.textContent.trim());
-});
-voiceObserver.observe(statusText,{
- childList:true,characterData:true,subtree:true
-});
+if('speechSynthesis' in window){
+ loadVoices();
+ speechSynthesis.onvoiceschanged=loadVoices;
+}
+
+/* متن فارسی روی صفحه و تلفظ تقریبی برای صدای انگلیسی */
+function speakMessage(message){
+ if(!('speechSynthesis' in window))return;
+
+ const utterance=new SpeechSynthesisUtterance(message);
+ utterance.lang='en-US';
+ utterance.rate=0.82;
+ utterance.pitch=1;
+
+ if(selectedVoice){
+  utterance.voice=selectedVoice;
+ }
+
+ speechSynthesis.cancel();
+ speechSynthesis.resume();
+ speechSynthesis.speak(utterance);
+}
+
+/* نمایش پیام و گفتن آن */
+function setStatus(text,spoken){
+ statusText.textContent=text;
+ if(spoken){
+  speakMessage(spoken);
+ }
+}
 
 function activity(){
  lastActivity=Date.now();
@@ -210,13 +231,13 @@ function setMood(mood){
 
  if(mood==='happy'){
   mouth.setAttribute('d','M100 120 Q130 155 160 120');
-  statusText.textContent='من خیلی خوشحالم!';
+  setStatus('من خیلی خوشحالم!','I am very happy!');
   document.getElementById('armL').classList.add('wave');
   setTimeout(()=>document.getElementById('armL').classList.remove('wave'),1600);
  }
  else if(mood==='surprise'){
   mouth.setAttribute('d','M120 125 Q130 145 140 125');
-  statusText.textContent='وای! چه جالب!';
+  setStatus('وای! چه جالب!','Wow! That is amazing!');
   document.getElementById('armL').classList.add('surprise');
   document.getElementById('armR').classList.add('surprise');
   robot.classList.add('bounce');
@@ -227,11 +248,11 @@ function setMood(mood){
  }
  else if(mood==='sad'){
   mouth.setAttribute('d','M105 140 Q130 115 155 140');
-  statusText.textContent='امروز کمی ناراحتم';
+  setStatus('امروز کمی ناراحتم','I am a little sad today.');
  }
  else{
   mouth.setAttribute('d','M105 126 Q130 145 155 126');
-  statusText.textContent='سلام! من امیر هستم';
+  setStatus('سلام! من امیر هستم','Hello! I am Amir.');
  }
 }
 
@@ -248,7 +269,7 @@ setInterval(()=>{
   stopWalk();
   robot.classList.add('sleeping');
   eyes.classList.add('sleep');
-  statusText.textContent='امیر خوابیده';
+  setStatus('امیر خوابیده','Amir is sleeping.');
  }
 },1000);
 
@@ -267,14 +288,14 @@ document.addEventListener('pointermove',e=>{
 
 document.getElementById('head').addEventListener('pointerdown',()=>{
  activity();
- statusText.textContent='هی! سرم رو لمس کردی!';
+ setStatus('هی! سرم رو لمس کردی!','Hey! You touched my head!');
  document.getElementById('armL').classList.add('wave');
  setTimeout(()=>document.getElementById('armL').classList.remove('wave'),1600);
 });
 
 document.getElementById('chest').addEventListener('pointerdown',()=>{
  activity();
- statusText.textContent='قلب انرژی من روشن شد!';
+ setStatus('قلب انرژی من روشن شد!','My energy heart is on!');
  robot.classList.add('bounce');
  setTimeout(()=>robot.classList.remove('bounce'),1200);
 });
@@ -282,21 +303,21 @@ document.getElementById('chest').addEventListener('pointerdown',()=>{
 ['armL','armR','legL','legR'].forEach(id=>{
  document.getElementById(id).addEventListener('pointerdown',()=>{
   activity();
-  statusText.textContent='قلقلکم اومد!';
+  setStatus('قلقلکم اومد!','That tickles!');
  });
 });
 
 async function enableMotion(){
  activity();
  if(!window.DeviceOrientationEvent){
-  statusText.textContent='حسگر حرکت در دسترس نیست';
+  setStatus('حسگر حرکت در دسترس نیست','Motion sensor is not available.');
   return;
  }
  try{
   if(typeof DeviceOrientationEvent.requestPermission==='function'){
    const permission=await DeviceOrientationEvent.requestPermission();
    if(permission!=='granted'){
-    statusText.textContent='اجازه حسگر داده نشد';
+    setStatus('اجازه حسگر داده نشد','Sensor permission was denied.');
     return;
    }
   }
@@ -305,9 +326,9 @@ async function enableMotion(){
    window.addEventListener('devicemotion',onMotion);
    motionOn=true;
   }
-  statusText.textContent='کنترل روشن شد؛ گوشی را کج کن!';
+  setStatus('کنترل روشن شد؛ گوشی را کج کن!','Control is on. Tilt your phone!');
  }catch(e){
-  statusText.textContent='حسگر حرکت فعال نشد';
+  setStatus('حسگر حرکت فعال نشد','Motion sensor could not start.');
  }
 }
 
@@ -343,9 +364,10 @@ function onMotion(e){
 
 function greet(){
  activity();
- const message='سلام من امیر هستم، دوست امیرعلی!';
- statusText.textContent=message;
- speakMessage(message,true);
+ setStatus(
+  'سلام من امیر هستم، دوست امیرعلی!',
+  'Hello! I am Amir, Amir Ali friend!'
+ );
 }
 </script>
 </body>
