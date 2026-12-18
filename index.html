@@ -66,7 +66,6 @@ svg{width:100%;height:100%;overflow:visible}
  25%{rotate:-7deg}
  75%{rotate:7deg}
 }
-#waveLeft{animation:wave .5s ease-in-out 3}
 #armL.wave{animation:wave .5s ease-in-out 3}
 #armL.surprise{animation:surpriseArm .35s ease-in-out 3}
 #armR.surprise{animation:surpriseArm .35s ease-in-out 3}
@@ -185,31 +184,9 @@ const robot=document.getElementById('robot');
 const eyes=document.getElementById('eyes');
 const mouth=document.getElementById('mouth');
 const statusText=document.getElementById('status');
-let lastSpokenText = '';
 
-const voiceObserver = new MutationObserver(() => {
- const message = statusText.textContent.trim();
-
- if(!message || message === lastSpokenText) return;
-
- lastSpokenText = message;
-
- if('speechSynthesis' in window){
-  speechSynthesis.cancel();
-
-  const voice = new SpeechSynthesisUtterance(message);
-  voice.lang = 'fa-IR';
-  voice.rate = 0.9;
-
-  speechSynthesis.speak(voice);
- }
-});
-
-voiceObserver.observe(statusText, {
- childList:true,
- characterData:true,
- subtree:true
-});
+let lastSpokenText='';
+let speechReady=false;
 let lastActivity=Date.now();
 let sleeping=false;
 let lastShake=0;
@@ -217,9 +194,36 @@ let motionOn=false;
 let walking=false;
 let walkTimer;
 
+function speakMessage(message){
+ if(!('speechSynthesis' in window))return;
+ if(!message || message===lastSpokenText)return;
+
+ lastSpokenText=message;
+
+ speechSynthesis.cancel();
+
+ const voice=new SpeechSynthesisUtterance(message);
+ voice.lang='fa-IR';
+ voice.rate=0.9;
+ voice.pitch=1;
+
+ speechSynthesis.speak(voice);
+}
+
+const voiceObserver=new MutationObserver(()=>{
+ const message=statusText.textContent.trim();
+ speakMessage(message);
+});
+
+voiceObserver.observe(statusText,{
+ childList:true,
+ characterData:true,
+ subtree:true
+});
+
 function activity(){
  lastActivity=Date.now();
- if(sleeping) wakeUp();
+ if(sleeping)wakeUp();
 }
 
 function clearAnimations(){
@@ -245,7 +249,7 @@ function setMood(mood){
 
  if(mood==='happy'){
   mouth.setAttribute('d','M100 120 Q130 155 160 120');
-  statusText.textContent='من خیلی خوشحالم! 😁';
+  statusText.textContent='من خیلی خوشحالم!';
   document.getElementById('armL').classList.add('wave');
   setTimeout(()=>{
    document.getElementById('armL').classList.remove('wave');
@@ -253,7 +257,7 @@ function setMood(mood){
  }
  else if(mood==='surprise'){
   mouth.setAttribute('d','M120 125 Q130 145 140 125');
-  statusText.textContent='وای! چه جالب! 😮';
+  statusText.textContent='وای! چه جالب!';
   document.getElementById('armL').classList.add('surprise');
   document.getElementById('armR').classList.add('surprise');
   robot.classList.add('bounce');
@@ -264,11 +268,11 @@ function setMood(mood){
  }
  else if(mood==='sad'){
   mouth.setAttribute('d','M105 140 Q130 115 155 140');
-  statusText.textContent='امروز کمی ناراحتم 😔';
+  statusText.textContent='امروز کمی ناراحتم';
  }
  else{
   mouth.setAttribute('d','M105 126 Q130 145 155 126');
-  statusText.textContent='سلام! من امیر هستم 🤖';
+  statusText.textContent='سلام! من امیر هستم';
  }
 }
 
@@ -286,7 +290,7 @@ setInterval(()=>{
   stopWalk();
   robot.classList.add('sleeping');
   eyes.classList.add('sleep');
-  statusText.textContent='امیر خوابیده... 💤';
+  statusText.textContent='امیر خوابیده';
  }
 },1000);
 
@@ -308,14 +312,14 @@ document.addEventListener('pointermove',e=>{
 // لمس قسمت های بدن
 document.getElementById('head').addEventListener('pointerdown',()=>{
  activity();
- statusText.textContent='هی! سرم رو لمس کردی! 😄';
+ statusText.textContent='هی! سرم رو لمس کردی!';
  document.getElementById('armL').classList.add('wave');
  setTimeout(()=>document.getElementById('armL').classList.remove('wave'),1600);
 });
 
 document.getElementById('chest').addEventListener('pointerdown',()=>{
  activity();
- statusText.textContent='قلب انرژی من روشن شد! 💙';
+ statusText.textContent='قلب انرژی من روشن شد!';
  robot.classList.add('bounce');
  setTimeout(()=>robot.classList.remove('bounce'),1200);
 });
@@ -323,7 +327,7 @@ document.getElementById('chest').addEventListener('pointerdown',()=>{
 ['armL','armR','legL','legR'].forEach(id=>{
  document.getElementById(id).addEventListener('pointerdown',()=>{
   activity();
-  statusText.textContent='قلقلکم اومد! 🤖';
+  statusText.textContent='قلقلکم اومد!';
  });
 });
 
@@ -398,12 +402,6 @@ function onMotion(e){
 function greet(){
  activity();
  statusText.textContent='سلام من امیر هستم، دوست امیرعلی!';
- if('speechSynthesis' in window){
-  speechSynthesis.cancel();
-  const msg=new SpeechSynthesisUtterance('سلام من امیر هستم، دوست امیرعلی');
-  msg.lang='fa-IR';
-  speechSynthesis.speak(msg);
- }
 }
 </script>
 </body>
