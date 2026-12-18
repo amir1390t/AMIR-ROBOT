@@ -100,43 +100,205 @@ button{
   <stop stop-color="#fff0a0"/>
   <stop offset="1" stop-color="#c58b22"/>
  </linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#ffffff"/>
+  <stop offset=".45" stop-color="#aebdce"/>
+  <stop offset="1" stop-color="#52677f"/>
+ </linearGradient>
+ <linearGradient id="darkMetal" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#526b85"/>
+  <stop offset=".5" stop-color="#172b42"/>
+  <stop offset="1" stop-color="#071426"/>
+ </linearGradient>
+ <radialGradient id="glow">
+  <stop stop-color="#ffffff"/>
+  <stop offset=".35" stop-color="#56edff"/>
+  <stop offset="1" stop-color="#0876dc"/>
+ </radialGradient>
 </defs>
+
+<!-- پاها -->
 <g id="legs">
  <g class="leg" id="legL">
-  <rect x="76" y="260" width="38" height="55" rx="17" fill="url(#blue)" stroke="#e8bd54" stroke-width="3"/>
-  <ellipse cx="95" cy="312" rx="27" ry="13" fill="url(#gold)"/>
+  <rect x="76" y="255" width="38" height="55" rx="13"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+  <path d="M80 267 L110 267 L106 288 L82 288Z"
+   fill="url(#blue)" stroke="#203c5a" stroke-width="2"/>
+  <circle cx="95" cy="292" r="10"
+   fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="3"/>
+  <circle cx="95" cy="292" r="4" fill="#35dfff"/>
+  <path d="M78 305 Q95 296 112 305 L119 320 Q117 330 105 330 L79 330 Q68 325 73 315Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+  <path d="M78 319 L112 319 L109 326 L79 326Z" fill="#087bd0"/>
  </g>
+
  <g class="leg" id="legR">
-  <rect x="146" y="260" width="38" height="55" rx="17" fill="url(#blue)" stroke="#e8bd54" stroke-width="3"/>
-  <ellipse cx="165" cy="312" rx="27" ry="13" fill="url(#gold)"/>
+  <rect x="146" y="255" width="38" height="55" rx="13"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+  <path d="M150 267 L180 267 L176 288 L152 288Z"
+   fill="url(#blue)" stroke="#203c5a" stroke-width="2"/>
+  <circle cx="165" cy="292" r="10"
+   fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="3"/>
+  <circle cx="165" cy="292" r="4" fill="#35dfff"/>
+  <path d="M148 305 Q165 296 182 305 L189 320 Q187 330 175 330 L149 330 Q138 325 143 315Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+  <path d="M148 319 L182 319 L179 326 L149 326Z" fill="#087bd0"/>
  </g>
 </g>
-<rect id="chest" x="65" y="158" width="130" height="112" rx="35" fill="url(#blue)" stroke="#e8bd54" stroke-width="4"/>
-<circle cx="130" cy="210" r="24" fill="url(#gold)"/>
-<circle cx="130" cy="210" r="15" fill="#26d9ff"/>
+
+<!-- بدن اصلی -->
+<rect id="chest" x="65" y="157" width="130" height="112" rx="27"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="4"/>
+
+<path d="M75 174 Q130 158 185 174 L180 245 Q130 260 80 245Z"
+ fill="url(#blue)" stroke="#294d70" stroke-width="3"/>
+
+<path d="M85 180 L110 174 L105 245 L85 240Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+<path d="M175 180 L150 174 L155 245 L175 240Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+
+<!-- قلب انرژی -->
+<circle cx="130" cy="210" r="27"
+ fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="4"/>
+<circle cx="130" cy="210" r="20" fill="url(#glow)"/>
+<circle cx="130" cy="210" r="8" fill="white"/>
+
+<!-- شانه و بازوها -->
 <g id="arms">
+
  <g class="arm" id="armL">
-  <rect x="30" y="165" width="39" height="85" rx="19" fill="url(#blue)" stroke="#e8bd54" stroke-width="3"/>
-  <circle cx="49" cy="248" r="17" fill="url(#gold)"/>
+  <circle cx="49" cy="174" r="24"
+   fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="4"/>
+  <circle cx="49" cy="174" r="12" fill="url(#glow)"/>
+
+  <path d="M30 180 Q17 188 23 213 L32 238 Q43 250 60 239 L68 213 Q72 190 58 180Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+  <path d="M30 194 L59 190 L63 215 L37 228Z"
+   fill="url(#blue)" stroke="#243f5c" stroke-width="2"/>
+
+  <!-- آرنج -->
+  <circle cx="49" cy="244" r="12"
+   fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="3"/>
+  <circle cx="49" cy="244" r="5" fill="#36dfff"/>
+
+  <!-- ساعد -->
+  <path d="M34 250 L64 250 L68 270 L59 283 L39 283 L30 270Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+
+  <!-- کف دست و انگشت‌ها -->
+  <path d="M36 277 Q49 270 62 279 L65 291 Q59 301 42 296 L34 289Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M37 282 L27 276 L23 265 Q23 260 28 261 L37 272Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M40 278 L38 263 Q39 257 44 260 L47 277Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M49 277 L49 261 Q52 256 56 261 L56 279Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M57 280 L61 267 Q65 263 68 268 L64 285Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <circle cx="49" cy="286" r="5" fill="url(#glow)"/>
  </g>
+
  <g class="arm" id="armR">
-  <rect x="191" y="165" width="39" height="85" rx="19" fill="url(#blue)" stroke="#e8bd54" stroke-width="3"/>
-  <circle cx="210" cy="248" r="17" fill="url(#gold)"/>
+  <circle cx="210" cy="174" r="24"
+   fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="4"/>
+  <circle cx="210" cy="174" r="12" fill="url(#glow)"/>
+
+  <path d="M202 180 Q188 190 192 213 L200 238 Q211 250 228 239 L236 213 Q240 190 225 180Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+  <path d="M201 194 L230 190 L233 215 L207 228Z"
+   fill="url(#blue)" stroke="#243f5c" stroke-width="2"/>
+
+  <circle cx="210" cy="244" r="12"
+   fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="3"/>
+  <circle cx="210" cy="244" r="5" fill="#36dfff"/>
+
+  <path d="M195 250 L225 250 L229 270 L220 283 L200 283 L191 270Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+
+  <path d="M198 277 Q211 270 224 279 L227 291 Q221 301 204 296 L196 289Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M198 282 L188 276 L184 265 Q184 260 189 261 L198 272Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M201 278 L199 263 Q200 257 205 260 L208 277Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M210 277 L210 261 Q213 256 217 261 L217 279Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <path d="M218 280 L222 267 Q226 263 229 268 L225 285Z"
+   fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+  <circle cx="211" cy="286" r="5" fill="url(#glow)"/>
  </g>
 </g>
+
+<!-- گردن -->
+<path d="M105 139 L155 139 L160 169 L100 169Z"
+ fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="3"/>
+<path d="M112 145 L148 145 L145 161 L115 161Z"
+ fill="#087bd0"/>
+<circle cx="130" cy="153" r="5" fill="#4beaff"/>
+
+<!-- سر فلزی -->
 <g id="head">
- <rect x="42" y="30" width="176" height="145" rx="57" fill="url(#blue)" stroke="#e8bd54" stroke-width="5"/>
- <rect x="55" y="44" width="150" height="112" rx="43" fill="#071b32" stroke="#55c9ff" stroke-width="3"/>
+ <!-- کلاه و زره بیرونی -->
+ <path d="M47 75 Q43 28 83 19 Q130 5 177 19 Q217 30 213 77
+ L207 124 Q201 151 174 158 L86 158 Q58 149 52 124Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="5"/>
+
+ <!-- قسمت پیشانی -->
+ <path d="M65 47 Q130 16 195 47 L188 70 Q130 58 72 70Z"
+ fill="url(#blue)" stroke="#355a7e" stroke-width="2"/>
+
+ <!-- محافظ صورت -->
+ <path d="M62 65 Q130 47 198 65 L190 126 Q180 149 155 151 L105 151 Q80 149 70 126Z"
+ fill="url(#darkMetal)" stroke="#8ba8c4" stroke-width="3"/>
+
+ <!-- قاب چشم -->
+ <path d="M73 76 Q96 64 117 78 L113 108 Q95 121 76 107Z"
+ fill="#020d1b" stroke="#e8bd54" stroke-width="2"/>
+ <path d="M143 78 Q164 64 187 76 L184 107 Q165 121 147 108Z"
+ fill="#020d1b" stroke="#e8bd54" stroke-width="2"/>
+
+ <!-- ابروهای فلزی -->
+ <path d="M77 72 L113 67 L117 73 L80 82Z" fill="url(#silver)"/>
+ <path d="M143 73 L147 67 L183 72 L180 82Z" fill="url(#silver)"/>
+
+ <!-- چشم‌ها -->
  <g id="eyes">
-  <ellipse class="eye" cx="98" cy="93" rx="14" ry="22" fill="#36dfff"/>
-  <ellipse class="eye" cx="162" cy="93" rx="14" ry="22" fill="#36dfff"/>
+  <ellipse class="eye" cx="98" cy="93" rx="14" ry="19" fill="#36dfff"/>
+  <ellipse class="eye" cx="162" cy="93" rx="14" ry="19" fill="#36dfff"/>
   <circle id="pupilL" cx="98" cy="93" r="6" fill="white"/>
   <circle id="pupilR" cx="162" cy="93" r="6" fill="white"/>
  </g>
- <path id="mouth" d="M105 126 Q130 145 155 126" fill="none" stroke="#ffd76b" stroke-width="5" stroke-linecap="round"/>
- <circle cx="32" cy="105" r="10" fill="url(#gold)"/>
- <circle cx="228" cy="105" r="10" fill="url(#gold)"/>
+
+ <!-- بینی مکانیکی -->
+ <path d="M125 105 L119 120 L130 126 L141 120 L135 105Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+ <circle cx="130" cy="119" r="3" fill="#36dfff"/>
+
+ <!-- دهان -->
+ <path id="mouth" d="M105 132 Q130 145 155 132"
+ fill="none" stroke="#ffd76b" stroke-width="4" stroke-linecap="round"/>
+
+ <!-- فک فلزی -->
+ <path d="M82 130 Q130 155 178 130 L166 151 Q130 165 94 151Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="2"/>
+
+ <!-- گوش‌های مکانیکی -->
+ <path d="M42 70 Q25 75 29 104 L39 119 L52 112 L51 76Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+ <circle cx="40" cy="96" r="9" fill="url(#glow)"/>
+
+ <path d="M218 70 Q235 75 231 104 L221 119 L208 112 L209 76Z"
+ fill="url(#silver)" stroke="#e8bd54" stroke-width="3"/>
+ <circle cx="220" cy="96" r="9" fill="url(#glow)"/>
+
+ <!-- چراغ پیشانی -->
+ <path d="M117 25 Q130 13 143 25 L139 41 L121 41Z"
+ fill="url(#darkMetal)" stroke="#e8bd54" stroke-width="2"/>
+ <circle cx="130" cy="31" r="6" fill="url(#glow)"/>
 </g>
+
 </svg>
 </div>
 
