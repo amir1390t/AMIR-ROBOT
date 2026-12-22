@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -126,6 +127,37 @@ svg{width:100%;height:100%;overflow:visible}
 #robot.bounce svg{animation:bounce .35s ease-in-out 3}
 #robot.shake{animation:shake .4s}
 .sleeping{filter:brightness(.65)}
+
+/* رقص امیر */
+@keyframes danceBody{
+ 0%,100%{transform:translateY(0) rotate(-2deg)}
+ 25%{transform:translateY(-9px) rotate(2deg)}
+ 50%{transform:translateY(0) rotate(-2deg)}
+ 75%{transform:translateY(-9px) rotate(2deg)}
+}
+@keyframes danceArms{
+ 0%{transform:rotate(-12deg)}
+ 50%{transform:rotate(12deg)}
+ 100%{transform:rotate(-12deg)}
+}
+@keyframes danceLegs{
+ 0%{transform:rotate(7deg)}
+ 50%{transform:rotate(-7deg)}
+ 100%{transform:rotate(7deg)}
+}
+#robot.dancing svg{
+ animation:danceBody .55s ease-in-out infinite;
+}
+#robot.dancing #arms{
+ transform-box:fill-box;
+ transform-origin:center;
+ animation:danceArms .4s ease-in-out infinite;
+}
+#robot.dancing #legs{
+ transform-box:fill-box;
+ transform-origin:center;
+ animation:danceLegs .4s ease-in-out infinite;
+}
 
 #buttons{
  position:absolute;bottom:28px;width:100%;
@@ -275,6 +307,7 @@ button{
  <button onclick="setMood('normal')">🤖 عادی</button>
  <button onclick="sayGoodbye()">👋 خداحافظی</button>
  <button onclick="throwIntoAir()">🚀 پرت شدن</button>
+ <button onclick="dance()">💃 رقصیدن</button>
  <button onclick="wakeUp()">بیدار شو</button>
  <button onclick="enableMotion()">شروع حرکت</button>
  <button onclick="startListening()">🎙️ گوش کن</button>
@@ -292,6 +325,7 @@ let sleeping=false;
 let lastShake=0;
 let motionOn=false;
 let walking=false;
+let dancing=false;
 let selectedVoice=null;
 let recognition=null;
 let listening=false;
@@ -347,6 +381,11 @@ function clearAnimations(){
  });
 }
 
+function stopDance(){
+ dancing=false;
+ robot.classList.remove('dancing');
+}
+
 function stopWalk(){
  walking=false;
  ['armL','armR','legL','legR'].forEach(id=>{
@@ -356,6 +395,7 @@ function stopWalk(){
 
 function setMood(mood){
  activity();
+ stopDance();
  stopWalk();
  clearAnimations();
 
@@ -386,8 +426,29 @@ function setMood(mood){
  }
 }
 
+function dance(){
+ activity();
+
+ if(dancing){
+  stopDance();
+  setStatus('رقص متوقف شد','Dance stopped.');
+  return;
+ }
+
+ stopWalk();
+ clearAnimations();
+ robot.classList.remove('fly','bounce','shake');
+
+ dancing=true;
+ robot.classList.add('dancing');
+
+ mouth.setAttribute('d','M100 120 Q130 155 160 120');
+ setStatus('بیا با هم برقصیم!','Let us dance together!');
+}
+
 function sayGoodbye(){
  activity();
+ stopDance();
  stopWalk();
  clearAnimations();
 
@@ -402,6 +463,7 @@ function sayGoodbye(){
 
 function throwIntoAir(){
  activity();
+ stopDance();
  stopWalk();
  clearAnimations();
 
@@ -426,6 +488,7 @@ function wakeUp(){
 function sleepNow(){
  lastActivity=Date.now();
  sleeping=true;
+ stopDance();
  stopWalk();
  clearAnimations();
  robot.classList.add('sleeping');
@@ -625,6 +688,9 @@ function handleVoiceCommand(command){
  }
  else if(text.includes('بیدار')){
   wakeUp();
+ }
+ else if(text.includes('برقص') || text.includes('رقص')){
+  dance();
  }
  else{
   setStatus('این فرمان رو متوجه نشدم: '+command,'I did not understand.');
